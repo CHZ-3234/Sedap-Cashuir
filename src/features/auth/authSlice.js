@@ -9,76 +9,59 @@ const initialState = {
   error: null,
 }
 
-function mapLoginError(error) {
-  if (!error.response) {
-    return "Serverga ulanib bo'lmadi. Server ishga tushirilganini tekshiring."
-  }
-
-  const message = String(error.response.data?.error || '')
-  if (message.toLowerCase().includes('invalid credentials')) {
-    return "Email yoki parol noto'g'ri"
-  }
-  if (message.toLowerCase().includes('not active')) {
-    return 'Hisobingiz faol emas. Administratorga murojaat qiling.'
-  }
-  return "Kirishda xatolik yuz berdi. Qayta urinib ko'ring."
+function mapLoginError() {
+  return "Serverga ulanib bo'lmadi. Server ishga tushirilganini tekshiring."
 }
 
+// json-server has no auth: look the worker up by email + password.
+// Demo only — the password travels in the query string and is stored in plain text.
 export const loginCashier = createAsyncThunk(
   'auth/loginCashier',
   async ({ email, password }, { rejectWithValue }) => {
     try {
-      const { data } = await api.post('/auth/login', {
-        email: email.trim().toLowerCase(),
-        password,
+      const { data } = await api.get('/workers', {
+        params: { email: email.trim().toLowerCase(), password },
       })
 
-      const worker = data?.user
+      const found = Array.isArray(data) ? data[0] : null
 
-      if (!worker) {
+      if (!found) {
         return rejectWithValue("Email yoki parol noto'g'ri")
       }
 
-      if (worker.role !== 'cashier') {
-        api
-          .post(
-            '/auth/logout',
-            {},
-            { headers: { Authorization: `Bearer ${data.token}` } },
-          )
-          .catch(() => {})
-
+      if (found.role !== 'cashier') {
         return rejectWithValue(
           "Bu panel faqat kassirlar uchun. Iltimos, o'z panelingizdan foydalaning.",
         )
       }
 
-      if (worker.status !== 'active') {
+      if (found.status !== 'active') {
         return rejectWithValue(
           'Hisobingiz faol emas. Administratorga murojaat qiling.',
         )
       }
 
       let branch = null
-      if (worker.branchId) {
+      if (found.branchId) {
         try {
-          const response = await api.get(`/branches/${worker.branchId}`, {
-            headers: { Authorization: `Bearer ${data.token}` },
-          })
+          const response = await api.get(`/branches/${found.branchId}`)
           branch = response.data
         } catch {
           branch = null
         }
       }
 
-      setToken(data.token)
+      // Never keep the password in Redux / localStorage.
+      const { password: _password, ...worker } = found
+      const token = `demo-token-${worker.id}-${Date.now()}`
+      setToken(token)
 
       return {
         user: { ...worker, branch },
-        token: data.token,
+        token,
       }
-    } catch (error) {
-      return rejectWithValue(mapLoginError(error))
+    } catch {
+      return rejectWithValue(mapLoginError())
     }
   },
 )

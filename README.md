@@ -9,7 +9,7 @@ Sedap restoran tarmog'ining kassir paneli. Buyurtmalarni qabul qilish, savat bil
 - React Router DOM 7 (protected/public route'lar)
 - Redux Toolkit + Redux Persist (auth sessiyasi)
 - React Icons, React Toastify
-- Axios + json-server (`Server/db.json`)
+- Axios + json-server (`../sedap-server/db.json`)
 
 ## Struktura
 
@@ -47,13 +47,13 @@ Cashier/
 ## Ishga tushirish
 
 ```bash
-# 1. json-server (Server papkasida)
-cd Server
+# 1. json-server (sedap-server papkasida)
+cd ../sedap-server
 npm install
 npm start
 
 # 2. Cashier paneli (boshqa terminalda)
-cd Cashier
+cd Sedap-Cashuir
 npm install
 npm run dev
 ```
@@ -79,11 +79,10 @@ Login `workers` jadvali orqali tekshiriladi: faqat `role: "cashier"` va `status:
 4. `redux-persist` faqat `auth` slice'ini localStorage'da saqlaydi.
 5. `ProtectedRoute` sessiya bo'lmasa `/login`ga, `PublicRoute` session bo'lsa `/`ga yo'naltiradi.
 
-> Diqqat: json-server demo ma'lumotlari uchun parollar `Server/db.json`da ochiq saqlanadi. Real loyihada auth backend orqali (hash + JWT) qilinishi kerak.
+> Diqqat: json-server demo ma'lumotlari uchun parollar `sedap-server/db.json`da ochiq saqlanadi. Real loyihada auth backend orqali (hash + JWT) qilinishi kerak.
 
 ## Keyingi qadamlar
 
-- Buyurtma yaratish va `orders` API'siga yuborish
 - To'lov oynasi (naqd/karta) va chek chiqarish
 - Smena ochish/yopish moduli
 - Mahsulotlarni serverdan olish (`products` jadvali)

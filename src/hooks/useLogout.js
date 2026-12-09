@@ -2,7 +2,6 @@ import { useCallback } from 'react'
 import { useDispatch } from 'react-redux'
 import { useNavigate } from 'react-router-dom'
 import { toast } from 'react-toastify'
-import api from '@/api/client'
 import { logout } from '@/features/auth/authSlice'
 import { clearCart } from '@/features/cart/cartSlice'
 
@@ -10,13 +9,7 @@ export default function useLogout() {
   const dispatch = useDispatch()
   const navigate = useNavigate()
 
-  return useCallback(async () => {
-    try {
-      await api.post('/auth/logout')
-    } catch {
-      // Sessiya allaqachon yopilgan bo'lishi mumkin.
-    }
-
+  return useCallback(() => {
     dispatch(logout())
     dispatch(clearCart())
     toast.success('Tizimdan chiqdingiz')
