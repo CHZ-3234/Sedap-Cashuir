@@ -38,9 +38,15 @@ Hozir mahsulot kartasida rasm o'rnida emoji turibdi (🍛, 🍔...). Bu kerak em
   - `OrdersPage.jsx`, `PosPage.jsx` — emoji o'rniga rasm.
 - [ ] Buyurtma yuborilganda `items` ichida `emoji` emas, `productId` va `image` ketsin.
 - [ ] Rasm yuklanmasa — bo'sh kulrang joy yoki bitta umumiy rasm chiqsin (sinib qolmasin).
+- [ ] **Chegirma** (Owner panelida qo'yiladi): mahsulotda `discount` (foiz) va `discountUntil` (sana, shu kun ham kiradi) bor.
+  - Chegirma amal qilsa (`discount > 0` va `discountUntil` bugundan oldin emas) kartada eski narx chizilgan,
+    yangi narx (`price * (100 - discount) / 100`) va "-20%" belgisi chiqsin;
+  - savat va buyurtma summasi yangi narx bilan hisoblansin, `items` ga `price` (chegirmali) va `discount` ketsin;
+  - `available: false` bo'lgan mahsulot kassada umuman ko'rinmasin.
 - [ ] Kategoriya tugmalarida ham emoji bo'lmasin: faqat matn yoki `react-icons` ikonkasi.
 
 **Tekshirish:** sahifada birorta emoji qolmasin (`grep -rn "emoji" src` bo'sh chiqsin).
+Owner'da Limon choyga 20% chegirma qo'y — kassada 5 600 so'm chiqsin; menyudan olingan mahsulot kassada ko'rinmasin.
 
 ---
 
