@@ -63,8 +63,8 @@ export default function Navbar({ onMenu }) {
         </div>
 
         <div className="hidden min-w-0 items-center gap-2 lg:flex">
-          <span className="inline-flex max-w-[320px] items-center gap-1.5 truncate rounded-full bg-primary/10 px-3 py-1.5 text-xs font-bold text-primary">
-            <FiMapPin className="size-3.5 shrink-0" />
+          <span className="inline-flex max-w-[320px] items-center gap-1.5 truncate rounded-full bg-base-200 px-3 py-1.5 text-xs font-bold text-base-content/70 ring-1 ring-base-300">
+            <FiMapPin className="size-3.5 shrink-0 text-accent" />
             <span className="truncate">{branchName}</span>
           </span>
           <span className="inline-flex items-center gap-1.5 rounded-full bg-success/10 px-3 py-1.5 text-xs font-bold text-success">

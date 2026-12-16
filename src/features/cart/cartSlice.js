@@ -9,7 +9,7 @@ const cartSlice = createSlice({
   initialState,
   reducers: {
     addItem: (state, action) => {
-      const { id, name, price, emoji } = action.payload
+      const { id, name, price, image, ingredients } = action.payload
       const existing = state.items.find((item) => item.id === id)
 
       if (existing) {
@@ -17,7 +17,16 @@ const cartSlice = createSlice({
         return
       }
 
-      state.items.push({ id, name, price, emoji, quantity: 1 })
+      state.items.push({
+        id,
+        name,
+        price,
+        image: image || '',
+        ingredients: Array.isArray(ingredients) ? ingredients : [],
+        removedIngredients: [],
+        note: '',
+        quantity: 1,
+      })
     },
     increaseQuantity: (state, action) => {
       const item = state.items.find((entry) => entry.id === action.payload)
@@ -32,12 +41,28 @@ const cartSlice = createSlice({
         return
       }
 
-      state.items = state.items.filter(
-        (entry) => entry.id !== action.payload,
-      )
+      state.items = state.items.filter((entry) => entry.id !== action.payload)
     },
     removeItem: (state, action) => {
       state.items = state.items.filter((item) => item.id !== action.payload)
+    },
+    toggleIngredient: (state, action) => {
+      const { id, ingredient } = action.payload
+      const item = state.items.find((entry) => entry.id === id)
+      if (!item) return
+      if (!Array.isArray(item.removedIngredients)) item.removedIngredients = []
+      if (item.removedIngredients.includes(ingredient)) {
+        item.removedIngredients = item.removedIngredients.filter(
+          (name) => name !== ingredient,
+        )
+      } else {
+        item.removedIngredients.push(ingredient)
+      }
+    },
+    updateItemNote: (state, action) => {
+      const { id, note } = action.payload
+      const item = state.items.find((entry) => entry.id === id)
+      if (item) item.note = note
     },
     clearCart: (state) => {
       state.items = []
@@ -50,6 +75,8 @@ export const {
   increaseQuantity,
   decreaseQuantity,
   removeItem,
+  toggleIngredient,
+  updateItemNote,
   clearCart,
 } = cartSlice.actions
 

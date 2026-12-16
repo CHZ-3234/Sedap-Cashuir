@@ -13,6 +13,7 @@ import {
 import authReducer from '@/features/auth/authSlice'
 import cartReducer from '@/features/cart/cartSlice'
 import ordersReducer from '@/features/orders/ordersSlice'
+import productsReducer from '@/features/products/productsSlice'
 
 const storage = {
   getItem: (key) => Promise.resolve(window.localStorage.getItem(key)),
@@ -38,6 +39,7 @@ const rootReducer = combineReducers({
   auth: authReducer,
   cart: cartReducer,
   orders: ordersReducer,
+  products: productsReducer,
 })
 
 const persistConfig = {

@@ -78,14 +78,22 @@ export default function LoginPage() {
       <section className="relative hidden overflow-hidden bg-neutral p-10 text-neutral-content lg:flex lg:flex-col lg:justify-between xl:p-14">
         <div
           aria-hidden="true"
-          className="absolute inset-0 bg-[radial-gradient(circle_at_15%_15%,rgba(13,148,136,0.5),transparent_45%),radial-gradient(circle_at_85%_85%,rgba(245,158,11,0.28),transparent_45%)]"
+          className="absolute inset-0 bg-[radial-gradient(circle_at_18%_18%,color-mix(in_oklch,var(--color-primary)_60%,transparent),transparent_42%),radial-gradient(circle_at_82%_78%,color-mix(in_oklch,var(--color-accent)_35%,transparent),transparent_40%)]"
         />
         <div
           aria-hidden="true"
-          className="absolute inset-0 opacity-[0.06]"
+          className="absolute -right-24 -top-24 size-80 rounded-full border border-white/10"
+        />
+        <div
+          aria-hidden="true"
+          className="absolute -bottom-16 -left-16 size-64 rounded-full border border-white/10"
+        />
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 opacity-[0.05]"
           style={{
             backgroundImage:
-              'linear-gradient(to right, #fff 1px, transparent 1px), linear-gradient(to bottom, #fff 1px, transparent 1px)',
+              'linear-gradient(to right, currentColor 1px, transparent 1px), linear-gradient(to bottom, currentColor 1px, transparent 1px)',
             backgroundSize: '48px 48px',
           }}
         />
@@ -96,19 +104,19 @@ export default function LoginPage() {
 
         <div className="relative max-w-lg">
           <span className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-3 py-1.5 text-[11px] font-bold uppercase tracking-[0.18em] text-white/70">
-            <span className="size-1.5 rounded-full bg-emerald-400" />
-            POS tizimi
+            <span className="size-1.5 rounded-full bg-accent" />
+            Sedap · Cashier
           </span>
 
           <h1 className="mt-5 text-4xl font-extrabold leading-[1.08] tracking-tight text-white xl:text-5xl">
-            Har bir buyurtma —
+            Issiq xizmat.
             <br />
-            <span className="text-emerald-300">bir lazzat.</span>
+            <span className="text-accent">Tez kassa.</span>
           </h1>
 
           <p className="mt-4 max-w-md text-sm leading-relaxed text-white/60">
-            Kassir paneli orqali buyurtmalarni tez qabul qiling, to'lovlarni
-            nazorat qiling va filial ishini real vaqtda kuzatib boring.
+            Sedap kassir paneli orqali buyurtmalarni tez qabul qiling,
+            to'lovlarni nazorat qiling va smena jarayonini tartibda yuriting.
           </p>
 
           <ul className="mt-8 space-y-3">
@@ -117,7 +125,7 @@ export default function LoginPage() {
                 key={feature}
                 className="flex items-center gap-2.5 text-sm font-semibold text-white/75"
               >
-                <FiCheckCircle className="size-4 shrink-0 text-emerald-300" />
+                <FiCheckCircle className="size-4 shrink-0 text-accent" />
                 {feature}
               </li>
             ))}
@@ -126,7 +134,7 @@ export default function LoginPage() {
 
         <div className="relative flex items-center gap-2 text-[11px] font-semibold text-white/35">
           <FiShield className="size-3.5" />
-          Ma'lumotlar himoyalangan · Sedap POS 2026
+          Ma'lumotlar himoyalangan · Sedap Cashier 2026
         </div>
       </section>
 
@@ -136,7 +144,7 @@ export default function LoginPage() {
             <Logo />
           </div>
 
-          <p className="text-[11px] font-extrabold uppercase tracking-[0.22em] text-primary">
+          <p className="text-[11px] font-extrabold uppercase tracking-[0.22em] text-accent">
             Kassir kirishi
           </p>
           <h2 className="mt-2 text-3xl font-extrabold tracking-tight">
@@ -162,7 +170,7 @@ export default function LoginPage() {
                   type="email"
                   value={form.email}
                   onChange={handleChange}
-                  placeholder="cashier@sedap.uz"
+                  placeholder="cashier1@sedap.uz"
                   autoComplete="email"
                   className="grow text-sm"
                   required
@@ -220,7 +228,7 @@ export default function LoginPage() {
             <button
               type="submit"
               disabled={loading}
-              className="btn btn-primary btn-lg w-full gap-2"
+              className="btn btn-accent btn-lg w-full gap-2"
             >
               {loading ? (
                 <>
