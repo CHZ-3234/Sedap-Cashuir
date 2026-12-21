@@ -1,11 +1,33 @@
 import { useMemo, useState } from 'react'
 import { useDispatch, useSelector } from 'react-redux'
-import { FiCalendar, FiSearch, FiX } from 'react-icons/fi'
+import {
+  FiCalendar,
+  FiCoffee,
+  FiGrid,
+  FiSearch,
+  FiX,
+} from 'react-icons/fi'
+import { GiCakeSlice, GiChickenOven, GiFrenchFries } from 'react-icons/gi'
 import PageHeader from '@/components/common/PageHeader'
 import CartPanel from '@/components/pos/CartPanel'
 import ProductCard from '@/components/pos/ProductCard'
-import { categories, products } from '@/data/products'
 import { addItem, selectCartItems } from '@/features/cart/cartSlice'
+import {
+  fetchProducts,
+  selectCategories,
+  selectProducts,
+  selectProductsError,
+  selectProductsStatus,
+} from '@/features/products/productsSlice'
+import useProductsSync from '@/hooks/useProductsSync'
+
+const categoryIcons = {
+  all: FiGrid,
+  national: GiChickenOven,
+  fastfood: GiFrenchFries,
+  drinks: FiCoffee,
+  desserts: GiCakeSlice,
+}
 
 const today = new Date().toLocaleDateString('uz-UZ', {
   day: '2-digit',
@@ -16,9 +38,20 @@ const today = new Date().toLocaleDateString('uz-UZ', {
 export default function PosPage() {
   const dispatch = useDispatch()
   const cartItems = useSelector(selectCartItems)
+  const products = useSelector(selectProducts)
+  const categories = useSelector(selectCategories)
+  const productsStatus = useSelector(selectProductsStatus)
+  const productsError = useSelector(selectProductsError)
 
   const [category, setCategory] = useState('all')
   const [query, setQuery] = useState('')
+
+  useProductsSync()
+
+  const categoryList = useMemo(
+    () => [{ id: 'all', name: 'Barchasi' }, ...categories],
+    [categories],
+  )
 
   const quantityById = useMemo(
     () =>
@@ -37,7 +70,7 @@ export default function PosPage() {
       const matchesSearch = product.name.toLowerCase().includes(search)
       return matchesCategory && matchesSearch
     })
-  }, [category, query])
+  }, [category, query, products])
 
   return (
     <div className="animate-soft-rise space-y-5">
@@ -82,28 +115,46 @@ export default function PosPage() {
           </div>
 
           <div className="no-scrollbar flex gap-2 overflow-x-auto pb-1">
-            {categories.map((item) => {
+            {categoryList.map((item) => {
               const active = category === item.id
+              const Icon = categoryIcons[item.id] || FiGrid
 
               return (
                 <button
                   key={item.id}
                   type="button"
                   onClick={() => setCategory(item.id)}
-                  className={`shrink-0 rounded-full border px-3.5 py-2 text-xs font-bold transition ${
+                  className={`inline-flex shrink-0 items-center gap-2 rounded-full border px-3.5 py-2 text-xs font-bold transition ${
                     active
                       ? 'border-primary bg-primary text-primary-content shadow-sm'
                       : 'border-base-300 bg-base-100 text-base-content/60 hover:border-primary/40 hover:text-primary'
                   }`}
                 >
-                  <span className="mr-1.5">{item.emoji}</span>
+                  <Icon className="size-3.5" />
                   {item.name}
                 </button>
               )
             })}
           </div>
 
-          {filteredProducts.length > 0 ? (
+          {productsStatus === 'loading' && products.length === 0 ? (
+            <div className="surface flex items-center justify-center gap-3 px-6 py-16 text-sm font-semibold text-base-content/50">
+              <span className="loading loading-spinner loading-sm text-primary" />
+              Mahsulotlar yuklanmoqda...
+            </div>
+          ) : productsStatus === 'failed' && products.length === 0 ? (
+            <div className="surface flex flex-col items-center justify-center gap-3 px-6 py-16 text-center">
+              <p className="text-sm font-extrabold">Mahsulotlarni yuklab bo'lmadi</p>
+              <p className="text-xs text-base-content/50">{productsError}</p>
+              <button
+                type="button"
+                onClick={() => dispatch(fetchProducts())}
+                className="btn btn-accent btn-sm"
+              >
+                Qayta urinish
+              </button>
+            </div>
+          ) : filteredProducts.length > 0 ? (
             <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 2xl:grid-cols-4">
               {filteredProducts.map((product) => (
                 <ProductCard

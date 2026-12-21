@@ -28,7 +28,7 @@ export default function CashierLayout() {
         </main>
 
         <footer className="px-4 pb-5 pt-2 text-center text-[10px] font-semibold text-base-content/35 sm:px-6 lg:px-8">
-          © {currentYear} Sedap · Cashier panel
+          © {currentYear} Sedap · Kassir paneli
         </footer>
       </div>
 

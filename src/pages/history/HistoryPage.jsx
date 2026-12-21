@@ -82,7 +82,7 @@ export default function HistoryPage() {
       value: formatSum(summary.average),
       hint: 'Bir chek uchun o\'rtacha summa',
       icon: FiActivity,
-      tone: 'bg-warning/15 text-warning',
+      tone: 'bg-accent/15 text-accent',
     },
   ]
 

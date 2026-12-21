@@ -48,7 +48,7 @@ export default function Sidebar({ onNavigate }) {
         </div>
 
         <p className="text-center text-[10px] font-semibold text-base-content/35">
-          Sedap POS · v0.1.0
+          Sedap Cashier · v0.1.0
         </p>
       </div>
     </aside>

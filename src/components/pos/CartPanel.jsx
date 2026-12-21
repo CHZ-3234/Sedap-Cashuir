@@ -4,6 +4,7 @@ import { toast } from 'react-toastify'
 import {
   FiCheckCircle,
   FiCreditCard,
+  FiImage,
   FiMinus,
   FiPlus,
   FiShoppingBag,
@@ -23,6 +24,7 @@ import {
   createOrder,
   selectCreatingOrder,
 } from '@/features/orders/ordersSlice'
+import { toOrderItem } from '@/utils/discounts'
 import { formatSum } from '@/utils/formatters'
 
 const initialForm = {
@@ -30,6 +32,26 @@ const initialForm = {
   type: 'takeaway',
   table: '',
   note: '',
+}
+
+function CartThumb({ src, alt }) {
+  const [error, setError] = useState(false)
+  if (src && !error) {
+    return (
+      <img
+        src={src}
+        alt={alt}
+        loading="lazy"
+        onError={() => setError(true)}
+        className="size-10 shrink-0 rounded-xl object-cover bg-base-100"
+      />
+    )
+  }
+  return (
+    <div className="grid size-10 shrink-0 place-items-center rounded-xl bg-base-100 text-base-content/30">
+      <FiImage className="size-4" />
+    </div>
+  )
 }
 
 export default function CartPanel() {
@@ -74,12 +96,7 @@ export default function CartPanel() {
       type: form.type,
       table: form.type === 'dine-in' ? table : null,
       note: form.note.trim(),
-      items: items.map((item) => ({
-        name: item.name,
-        qty: item.quantity,
-        price: item.price,
-        emoji: item.emoji,
-      })),
+      items: items.map((item) => toOrderItem(item)),
     }
 
     try {
@@ -135,15 +152,25 @@ export default function CartPanel() {
                 key={item.id}
                 className="flex items-center gap-2.5 rounded-field bg-base-200/60 p-2.5"
               >
-                <div className="grid size-10 shrink-0 place-items-center rounded-xl bg-base-100 text-xl">
-                  {item.emoji}
-                </div>
+                <CartThumb src={item.image} alt={item.name} />
 
                 <div className="min-w-0 flex-1">
                   <p className="truncate text-xs font-extrabold">{item.name}</p>
-                  <p className="mt-0.5 text-[11px] font-semibold text-base-content/50">
-                    {formatSum(item.price)}
-                  </p>
+                  <div className="mt-0.5 flex flex-wrap items-center gap-1.5">
+                    <span className="text-[11px] font-semibold text-base-content/50 tabular-nums">
+                      {formatSum(item.price)}
+                    </span>
+                    {item.discount > 0 && item.originalPrice > item.price && (
+                      <>
+                        <span className="text-[10px] text-base-content/35 line-through tabular-nums">
+                          {formatSum(item.originalPrice)}
+                        </span>
+                        <span className="rounded-full bg-accent/15 px-1.5 py-0.5 text-[9px] font-extrabold text-accent">
+                          -{item.discount}%
+                        </span>
+                      </>
+                    )}
+                  </div>
                 </div>
 
                 <div className="flex items-center gap-1">
@@ -264,7 +291,7 @@ export default function CartPanel() {
                 <button
                   type="submit"
                   disabled={creating}
-                  className="btn btn-success w-full gap-2"
+                  className="btn btn-accent w-full gap-2"
                 >
                   <FiCheckCircle className="size-4" />
                   {creating ? 'Yuborilmoqda...' : 'Buyurtmani yuborish'}
@@ -274,7 +301,7 @@ export default function CartPanel() {
               <button
                 type="button"
                 onClick={handleCheckout}
-                className="btn btn-primary w-full gap-2"
+                className="btn btn-accent w-full gap-2"
               >
                 <FiCreditCard className="size-4" />
                 To'lovga o'tish

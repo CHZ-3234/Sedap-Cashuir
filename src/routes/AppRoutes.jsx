@@ -1,6 +1,7 @@
 import { Route, Routes } from 'react-router-dom'
 import CashierLayout from '@/components/layout/CashierLayout'
 import LoginPage from '@/pages/auth/LoginPage'
+import CartPage from '@/pages/cart/CartPage'
 import HistoryPage from '@/pages/history/HistoryPage'
 import NotFoundPage from '@/pages/NotFoundPage'
 import OrdersPage from '@/pages/orders/OrdersPage'
@@ -21,6 +22,7 @@ export default function AppRoutes() {
           <Route index element={<PosPage />} />
           <Route path="orders" element={<OrdersPage />} />
           <Route path="history" element={<HistoryPage />} />
+          <Route path="cart" element={<CartPage />} />
           <Route path="profile" element={<ProfilePage />} />
         </Route>
       </Route>

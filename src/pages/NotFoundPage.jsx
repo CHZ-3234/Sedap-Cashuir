@@ -20,7 +20,7 @@ export default function NotFoundPage() {
         </p>
 
         <div className="mt-6 flex flex-col justify-center gap-2 sm:flex-row">
-          <Link to="/" className="btn btn-primary btn-sm gap-2">
+          <Link to="/" className="btn btn-accent btn-sm gap-2">
             <FiCompass className="size-4" />
             Savdoga o'tish
           </Link>

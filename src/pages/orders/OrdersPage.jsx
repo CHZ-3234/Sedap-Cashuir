@@ -7,6 +7,7 @@ import {
   FiCheckCircle,
   FiClipboard,
   FiClock,
+  FiImage,
   FiPlus,
   FiRefreshCw,
   FiXCircle,
@@ -53,11 +54,31 @@ function timeText(value) {
   })
 }
 
+function OrderItemThumb({ src, alt }) {
+  const [error, setError] = useState(false)
+  if (src && !error) {
+    return (
+      <img
+        src={src}
+        alt={alt}
+        loading="lazy"
+        onError={() => setError(true)}
+        className="size-10 shrink-0 rounded-xl object-cover bg-base-100"
+      />
+    )
+  }
+  return (
+    <div className="grid size-10 shrink-0 place-items-center rounded-xl bg-base-100 text-base-content/30">
+      <FiImage className="size-4" />
+    </div>
+  )
+}
+
 const statusMeta = {
-  pending: { label: 'Yangi', className: 'bg-info/10 text-info' },
+  pending: { label: 'Yangi', className: 'bg-primary/10 text-primary' },
   preparing: {
     label: 'Tayyorlanmoqda',
-    className: 'bg-warning/15 text-warning',
+    className: 'bg-accent/15 text-accent',
   },
   ready: { label: 'Tayyor', className: 'bg-success/10 text-success' },
 }
@@ -136,7 +157,7 @@ export default function OrdersPage() {
               />
               Yangilash
             </button>
-            <Link to="/" className="btn btn-primary btn-sm gap-2">
+            <Link to="/" className="btn btn-accent btn-sm gap-2">
               <FiPlus className="size-4" />
               Yangi buyurtma
             </Link>
@@ -198,8 +219,7 @@ export default function OrdersPage() {
                       {order.orderNumber || `#${order.id}`}
                     </p>
                     <p className="mt-1 text-[11px] font-semibold text-base-content/45">
-                      {typeText(order)} ·{' '}
-                      {order.customerName || 'Mijoz'}
+                      {typeText(order)} · {order.customerName || 'Mijoz'}
                     </p>
                   </div>
                   <div className="shrink-0 text-right">
@@ -215,12 +235,12 @@ export default function OrdersPage() {
                 </div>
 
                 <div className="flex-1 space-y-2 p-4">
-                  {(order.items || []).map((item) => (
+                  {(order.items || []).map((item, index) => (
                     <div
-                      key={`${order.id}-${item.name}`}
+                      key={`${order.id}-${item.productId || item.name}-${index}`}
                       className="flex items-center gap-2.5 rounded-field bg-base-200/60 px-3 py-2"
                     >
-                      <span className="text-xl">{item.emoji || '🍽'}</span>
+                      <OrderItemThumb src={item.image} alt={item.name} />
                       <span className="flex-1 text-sm font-semibold">
                         {item.name}
                       </span>
@@ -232,7 +252,7 @@ export default function OrdersPage() {
                 </div>
 
                 {order.note && (
-                  <p className="mx-4 mb-4 rounded-field bg-warning/10 px-3 py-2 text-xs font-semibold text-warning">
+                  <p className="mx-4 mb-4 rounded-field bg-accent/10 px-3 py-2 text-xs font-semibold text-accent">
                     {order.note}
                   </p>
                 )}
@@ -254,7 +274,7 @@ export default function OrdersPage() {
                   )}
 
                   {order.status === 'preparing' && (
-                    <span className="inline-flex items-center gap-1.5 text-[11px] font-bold text-warning">
+                    <span className="inline-flex items-center gap-1.5 text-[11px] font-bold text-accent">
                       <FiActivity className="size-3.5" />
                       Oshxonada
                     </span>
@@ -292,7 +312,7 @@ export default function OrdersPage() {
           }
           action={
             tab === 'new' ? (
-              <Link to="/" className="btn btn-primary btn-sm gap-2">
+              <Link to="/" className="btn btn-accent btn-sm gap-2">
                 <FiPlus className="size-4" />
                 Savdoga o'tish
               </Link>
