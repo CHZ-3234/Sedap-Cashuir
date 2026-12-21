@@ -24,6 +24,7 @@ import {
   createOrder,
   selectCreatingOrder,
 } from '@/features/orders/ordersSlice'
+import { toOrderItem } from '@/utils/discounts'
 import { formatSum } from '@/utils/formatters'
 
 const initialForm = {
@@ -95,13 +96,7 @@ export default function CartPanel() {
       type: form.type,
       table: form.type === 'dine-in' ? table : null,
       note: form.note.trim(),
-      items: items.map((item) => ({
-        productId: item.id,
-        name: item.name,
-        qty: item.quantity,
-        price: item.price,
-        image: item.image || '',
-      })),
+      items: items.map((item) => toOrderItem(item)),
     }
 
     try {
@@ -161,9 +156,21 @@ export default function CartPanel() {
 
                 <div className="min-w-0 flex-1">
                   <p className="truncate text-xs font-extrabold">{item.name}</p>
-                  <p className="mt-0.5 text-[11px] font-semibold text-base-content/50">
-                    {formatSum(item.price)}
-                  </p>
+                  <div className="mt-0.5 flex flex-wrap items-center gap-1.5">
+                    <span className="text-[11px] font-semibold text-base-content/50 tabular-nums">
+                      {formatSum(item.price)}
+                    </span>
+                    {item.discount > 0 && item.originalPrice > item.price && (
+                      <>
+                        <span className="text-[10px] text-base-content/35 line-through tabular-nums">
+                          {formatSum(item.originalPrice)}
+                        </span>
+                        <span className="rounded-full bg-accent/15 px-1.5 py-0.5 text-[9px] font-extrabold text-accent">
+                          -{item.discount}%
+                        </span>
+                      </>
+                    )}
+                  </div>
                 </div>
 
                 <div className="flex items-center gap-1">

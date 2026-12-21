@@ -17,17 +17,19 @@ export const fetchProducts = createAsyncThunk(
   async (_, { rejectWithValue }) => {
     try {
       const [productsRes, categoriesRes] = await Promise.all([
-        api.get('/products', { params: { available: true } }),
+        api.get('/products'),
         api.get('/categories'),
       ])
+      const rawProducts = Array.isArray(productsRes.data) ? productsRes.data : []
       return {
-        products: Array.isArray(productsRes.data) ? productsRes.data : [],
+        products: rawProducts.filter((product) => product.available !== false),
         categories: Array.isArray(categoriesRes.data) ? categoriesRes.data : [],
       }
     } catch {
       return rejectWithValue(mapError())
     }
   },
+  { condition: (_, { getState }) => getState().products.status !== 'loading' },
 )
 
 const productsSlice = createSlice({

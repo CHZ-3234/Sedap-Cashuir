@@ -26,6 +26,8 @@ import {
   updateItemNote,
 } from '@/features/cart/cartSlice'
 import { createOrder, selectCreatingOrder } from '@/features/orders/ordersSlice'
+import useProductsSync from '@/hooks/useProductsSync'
+import { toOrderItem } from '@/utils/discounts'
 import { formatSum } from '@/utils/formatters'
 
 const initialForm = {
@@ -65,6 +67,8 @@ export default function CartPage() {
   const [form, setForm] = useState(initialForm)
   const [openIngredients, setOpenIngredients] = useState({})
 
+  useProductsSync()
+
   const toggleIngredients = (id) => {
     setOpenIngredients((prev) => ({ ...prev, [id]: !prev[id] }))
   }
@@ -89,15 +93,7 @@ export default function CartPage() {
       type: form.type,
       table: form.type === 'dine-in' ? table : null,
       note: form.note.trim(),
-      items: items.map((item) => ({
-        productId: item.id,
-        name: item.name,
-        qty: item.quantity,
-        price: item.price,
-        image: item.image || '',
-        removedIngredients: item.removedIngredients || [],
-        note: (item.note || '').trim(),
-      })),
+      items: items.map((item) => toOrderItem(item, { includeCustomization: true })),
     }
 
     try {
@@ -175,9 +171,21 @@ export default function CartPage() {
                           <h3 className="truncate text-sm font-extrabold">
                             {item.name}
                           </h3>
-                          <p className="mt-1 text-xs font-semibold text-base-content/50">
-                            {formatSum(item.price)}
-                          </p>
+                          <div className="mt-1 flex flex-wrap items-center gap-1.5">
+                            <span className="text-xs font-semibold text-base-content/55 tabular-nums">
+                              {formatSum(item.price)}
+                            </span>
+                            {item.discount > 0 && item.originalPrice > item.price && (
+                              <>
+                                <span className="text-[11px] text-base-content/35 line-through tabular-nums">
+                                  {formatSum(item.originalPrice)}
+                                </span>
+                                <span className="rounded-full bg-accent/15 px-1.5 py-0.5 text-[10px] font-extrabold text-accent">
+                                  -{item.discount}%
+                                </span>
+                              </>
+                            )}
+                          </div>
                         </div>
 
                         <button

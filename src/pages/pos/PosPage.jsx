@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useMemo, useState } from 'react'
 import { useDispatch, useSelector } from 'react-redux'
 import {
   FiCalendar,
@@ -19,6 +19,7 @@ import {
   selectProductsError,
   selectProductsStatus,
 } from '@/features/products/productsSlice'
+import useProductsSync from '@/hooks/useProductsSync'
 
 const categoryIcons = {
   all: FiGrid,
@@ -45,9 +46,7 @@ export default function PosPage() {
   const [category, setCategory] = useState('all')
   const [query, setQuery] = useState('')
 
-  useEffect(() => {
-    dispatch(fetchProducts())
-  }, [dispatch])
+  useProductsSync()
 
   const categoryList = useMemo(
     () => [{ id: 'all', name: 'Barchasi' }, ...categories],

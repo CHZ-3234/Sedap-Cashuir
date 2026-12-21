@@ -245,7 +245,7 @@ export default function LoginPage() {
           </form>
 
           <div className="mt-6 rounded-field border border-dashed border-base-300 bg-base-200/60 p-4">
-            <div className="flex items-center justify-between gap-3">
+            <div className="flex flex-wrap items-center justify-between gap-3">
               <div>
                 <p className="text-[10px] font-extrabold uppercase tracking-[0.18em] text-base-content/40">
                   Demo hisob

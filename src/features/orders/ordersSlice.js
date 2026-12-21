@@ -36,6 +36,7 @@ export const fetchOrders = createAsyncThunk(
       return rejectWithValue(mapError(error))
     }
   },
+  { condition: (_, { getState }) => getState().orders.status !== 'loading' },
 )
 
 export const createOrder = createAsyncThunk(
