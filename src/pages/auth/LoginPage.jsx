@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useCallback, useEffect, useState } from 'react'
 import { useDispatch, useSelector } from 'react-redux'
 import { useLocation, useNavigate } from 'react-router-dom'
 import { toast } from 'react-toastify'
@@ -12,6 +12,7 @@ import {
   FiShield,
   FiXCircle,
 } from 'react-icons/fi'
+import FaceLogin from '@/components/auth/FaceLogin'
 import Logo from '@/components/common/Logo'
 import {
   clearError,
@@ -38,6 +39,7 @@ export default function LoginPage() {
 
   const [form, setForm] = useState({ email: '', password: '' })
   const [showPassword, setShowPassword] = useState(false)
+  const [mode, setMode] = useState('face') // face | password
 
   const loading = status === 'loading'
   const from = location.state?.from || '/'
@@ -58,6 +60,19 @@ export default function LoginPage() {
     setForm(DEMO_CREDENTIALS)
     dispatch(clearError())
   }
+
+  const handleFaceSuccess = useCallback(
+    (payload) => {
+      toast.success(`Xush kelibsiz, ${payload.user.fullName.split(' ')[0]}!`)
+      if (!payload.attendanceSaved) {
+        toast.warning("Davomat yozilmadi. Owner'ga xabar bering.")
+      }
+      navigate(from, { replace: true })
+    },
+    [navigate, from],
+  )
+
+  const handleFaceError = useCallback((message) => toast.error(message), [])
 
   const handleSubmit = async (event) => {
     event.preventDefault()
@@ -154,7 +169,41 @@ export default function LoginPage() {
             Davom etish uchun kassir hisobingiz bilan tizimga kiring.
           </p>
 
-          <form onSubmit={handleSubmit} className="mt-8 space-y-4">
+          <div className="mt-6 inline-flex gap-1 rounded-full border border-base-300/70 bg-base-100 p-1">
+            {[
+              { id: 'face', label: 'Yuz orqali' },
+              { id: 'password', label: 'Parol bilan' },
+            ].map((item) => (
+              <button
+                key={item.id}
+                type="button"
+                onClick={() => {
+                  dispatch(clearError())
+                  setMode(item.id)
+                }}
+                className={`rounded-full px-4 py-1.5 text-xs font-bold transition ${
+                  mode === item.id
+                    ? 'bg-accent text-accent-content shadow-sm'
+                    : 'text-base-content/55 hover:bg-base-200'
+                }`}
+              >
+                {item.label}
+              </button>
+            ))}
+          </div>
+
+          {mode === 'face' && (
+            <FaceLogin onSuccess={handleFaceSuccess} onError={handleFaceError} />
+          )}
+
+          {mode === 'password' && (
+            <p className="mt-3 text-xs leading-relaxed text-base-content/50">
+              Yuzi ro'yxatga olingan hisoblar faqat yuz orqali kiradi. Parol bilan faqat yuzi hali kiritilmaganlar kira oladi
+              (bunda davomat yozilmaydi).
+            </p>
+          )}
+
+          <form onSubmit={handleSubmit} className={`mt-6 space-y-4 ${mode === 'face' ? 'hidden' : ''}`}>
             <div>
               <label
                 htmlFor="email"
@@ -244,7 +293,7 @@ export default function LoginPage() {
             </button>
           </form>
 
-          <div className="mt-6 rounded-field border border-dashed border-base-300 bg-base-200/60 p-4">
+          <div className={`mt-6 rounded-field border border-dashed border-base-300 bg-base-200/60 p-4 ${mode === 'face' ? 'hidden' : ''}`}>
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div>
                 <p className="text-[10px] font-extrabold uppercase tracking-[0.18em] text-base-content/40">
