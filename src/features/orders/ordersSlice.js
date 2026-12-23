@@ -60,9 +60,10 @@ export const createOrder = createAsyncThunk(
           0,
         ),
         status: 'pending',
-        branchId: user?.branchId ?? null,
-        cashierId: user?.id ?? null,
-        cookerId,
+        // json-server breaks on DELETE when any *Id field is null, so empty ids are left out.
+        ...(user?.branchId != null ? { branchId: user.branchId } : {}),
+        ...(user?.id != null ? { cashierId: user.id } : {}),
+        ...(cookerId != null ? { cookerId } : {}),
         dueAt,
         orderedAt: now,
         updatedAt: now,

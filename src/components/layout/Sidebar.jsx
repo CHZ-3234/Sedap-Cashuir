@@ -1,9 +1,15 @@
+import { useSelector } from 'react-redux'
 import { NavLink } from 'react-router-dom'
 import { FiClock } from 'react-icons/fi'
 import Logo from '@/components/common/Logo'
 import { navigation } from '@/config/navigation'
+import { selectShift, selectShiftActive } from '@/features/shift/shiftSlice'
 
 export default function Sidebar({ onNavigate }) {
+  const active = useSelector(selectShiftActive)
+  const { locked, startedAt } = useSelector(selectShift)
+  const started = startedAt ? new Date(startedAt).toLocaleTimeString('uz-UZ', { hour: '2-digit', minute: '2-digit' }) : null
+
   return (
     <aside className="flex h-full w-72 flex-col border-r border-base-300/70 bg-base-100">
       <div className="flex h-16 shrink-0 items-center border-b border-base-300/70 px-5">
@@ -38,13 +44,13 @@ export default function Sidebar({ onNavigate }) {
               <FiClock className="size-3.5" />
               Smena holati
             </span>
-            <span className="inline-flex items-center gap-1.5 text-success">
-              <span className="size-1.5 animate-pulse rounded-full bg-success" />
-              Faol
+            <span className={`inline-flex items-center gap-1.5 ${!active ? 'text-base-content/50' : locked ? 'text-error' : 'text-success'}`}>
+              <span className={`size-1.5 rounded-full ${!active ? 'bg-base-content/30' : locked ? 'bg-error' : 'animate-pulse bg-success'}`} />
+              {!active ? 'Boshlanmagan' : locked ? 'Qulflangan' : 'Faol'}
             </span>
           </div>
           <p className="mt-2 text-sm font-bold">Bugungi smena</p>
-          <p className="text-xs text-base-content/50">09:00 dan boshlab</p>
+          <p className="text-xs text-base-content/50">{active && started ? `${started} dan boshlab` : 'Yuz tasdiqlanmagan'}</p>
         </div>
 
         <p className="text-center text-[10px] font-semibold text-base-content/35">

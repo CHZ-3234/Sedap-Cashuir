@@ -1,12 +1,19 @@
 import { useState } from 'react'
 import { Outlet } from 'react-router-dom'
+import { useSelector } from 'react-redux'
 import Navbar from '@/components/layout/Navbar'
 import Sidebar from '@/components/layout/Sidebar'
+import LockScreen from '@/components/shift/LockScreen'
+import PresenceMonitor from '@/components/shift/PresenceMonitor'
+import StartShift from '@/components/shift/StartShift'
+import { selectShift, selectShiftActive } from '@/features/shift/shiftSlice'
 
 const currentYear = new Date().getFullYear()
 
 export default function CashierLayout() {
   const [sidebarOpen, setSidebarOpen] = useState(false)
+  const shiftActive = useSelector(selectShiftActive)
+  const { locked } = useSelector(selectShift)
 
   return (
     <div className="drawer lg:drawer-open">
@@ -20,10 +27,13 @@ export default function CashierLayout() {
 
       <div className="drawer-content flex min-h-screen flex-col">
         <Navbar onMenu={() => setSidebarOpen(true)} />
+        {shiftActive && <PresenceMonitor />}
+        {shiftActive && locked && <LockScreen />}
 
         <main className="flex-1 px-4 py-5 sm:px-6 lg:px-8">
           <div className="mx-auto w-full max-w-[1500px]">
-            <Outlet />
+            {/* No orders before the shift starts: the pages are not even mounted. */}
+            {shiftActive ? <Outlet /> : <StartShift />}
           </div>
         </main>
 

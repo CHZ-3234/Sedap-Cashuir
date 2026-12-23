@@ -14,6 +14,7 @@ import authReducer from '@/features/auth/authSlice'
 import cartReducer from '@/features/cart/cartSlice'
 import ordersReducer from '@/features/orders/ordersSlice'
 import productsReducer from '@/features/products/productsSlice'
+import shiftReducer from '@/features/shift/shiftSlice'
 
 const storage = {
   getItem: (key) => Promise.resolve(window.localStorage.getItem(key)),
@@ -40,13 +41,14 @@ const rootReducer = combineReducers({
   cart: cartReducer,
   orders: ordersReducer,
   products: productsReducer,
+  shift: shiftReducer,
 })
 
 const persistConfig = {
   key: 'sedap-cashier',
-  version: 2,
+  version: 3,
   storage,
-  whitelist: ['auth'],
+  whitelist: ['auth', 'shift'],
   transforms: [authTransform],
 }
 

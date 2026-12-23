@@ -12,7 +12,7 @@ export default function useLogout() {
   const userId = useSelector(selectUser)?.id
 
   return useCallback(async () => {
-    // Stamp the departure time on today's attendance; logging out must work even if this fails.
+    // Logging out ends the shift: stamp the departure time on today's attendance; logging out must work even if this fails.
     if (userId) {
       try {
         await recordLeave(userId)

@@ -10,6 +10,7 @@ import {
 } from 'react-icons/fi'
 import Logo from '@/components/common/Logo'
 import { selectUser } from '@/features/auth/authSlice'
+import { selectShift, selectShiftActive } from '@/features/shift/shiftSlice'
 import useLogout from '@/hooks/useLogout'
 import { getInitials } from '@/utils/formatters'
 
@@ -36,6 +37,20 @@ function Clock() {
         {now.toLocaleDateString('uz-UZ', { day: '2-digit', month: 'short' })}
       </p>
     </div>
+  )
+}
+
+function ShiftBadge() {
+  const active = useSelector(selectShiftActive)
+  const { locked } = useSelector(selectShift)
+  const tone = !active ? 'bg-base-200 text-base-content/50' : locked ? 'bg-error/10 text-error' : 'bg-success/10 text-success'
+  const dot = !active ? 'bg-base-content/30' : locked ? 'bg-error' : 'animate-pulse bg-success'
+
+  return (
+    <span className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-bold ${tone}`}>
+      <span className={`size-1.5 rounded-full ${dot}`} />
+      {!active ? 'Ish boshlanmagan' : locked ? 'Qulflangan' : 'Smena faol'}
+    </span>
   )
 }
 
@@ -67,10 +82,7 @@ export default function Navbar({ onMenu }) {
             <FiMapPin className="size-3.5 shrink-0 text-accent" />
             <span className="truncate">{branchName}</span>
           </span>
-          <span className="inline-flex items-center gap-1.5 rounded-full bg-success/10 px-3 py-1.5 text-xs font-bold text-success">
-            <span className="size-1.5 animate-pulse rounded-full bg-success" />
-            Smena faol
-          </span>
+          <ShiftBadge />
         </div>
 
         <div className="ml-auto flex items-center gap-2 sm:gap-3">

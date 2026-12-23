@@ -67,6 +67,12 @@ export function findMatch(descriptor, workers, threshold = MATCH_THRESHOLD) {
   return best
 }
 
+// True when `descriptor` is the face stored for this one worker.
+export function matchesWorker(descriptor, worker, threshold = MATCH_THRESHOLD) {
+  if (!Array.isArray(worker?.faceDescriptor) || worker.faceDescriptor.length !== descriptor.length) return false
+  return faceDistance(descriptor, worker.faceDescriptor) < threshold
+}
+
 export async function startCamera(video) {
   if (!navigator.mediaDevices?.getUserMedia) {
     throw new Error('Brauzer kamerani qo\'llamaydi (HTTPS yoki localhost kerak)')
